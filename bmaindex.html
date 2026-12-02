@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية الإخوة للفنون القتالية (BMA) | النظام الشامل للإدارة والنسخ الاحتياطي</title>
+
+    <!-- Bootstrap 5 RTL CSS & JS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { dark: '#0f172a', card: '#1e293b', gold: '#f59e0b', goldHover: '#d97706', accent: '#0284c7' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- JsBarcode & Html5QRCode -->
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #0b0f19; color: #f8fafc; min-height: 100vh; }
+        .sidebar { background: #1e293b; color: white; padding: 20px; border-left: 1px solid rgba(255, 255, 255, 0.08); min-height: 100vh; }
+        .sidebar .nav-link {
+            color: #cbd5e1; margin-bottom: 8px; cursor: pointer; padding: 12px 16px; border-radius: 12px;
+            display: flex; align-items: center; gap: 10px; transition: all 0.2s; font-weight: 600;
+        }
+        .sidebar .nav-link:hover { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .sidebar .nav-link.active { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #0f172a; font-weight: 800; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }
+        .glass-card { background: rgba(30, 41, 59, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; }
+        .gold-gradient { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .hero-pattern { background-image: radial-gradient(rgba(245, 158, 11, 0.1) 1px, transparent 1px); background-size: 24px 24px; }
+        .blocked-badge { background-color: #ef4444; color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; }
+        #reader { width: 100%; max-width: 400px; margin: 0 auto; border-radius: 12px; overflow: hidden; }
+
+        .metric-bar-bg { background-color: #0f172a; border-radius: 999px; height: 10px; width: 100%; overflow: hidden; border: 1px solid #334155; }
+        .metric-bar-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+
+        .pay-method-card { cursor: pointer; transition: all 0.2s; border: 2px solid #334155; }
+        .pay-method-card:hover { border-color: #f59e0b; }
+        .pay-method-card.selected { border-color: #f59e0b; background-color: rgba(245, 158, 11, 0.12); }
+
+        .student-id-card {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 20px;
+            color: white;
+            padding: 20px;
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #printableArea, #printableArea * { visibility: visible; }
+            #printableArea { position: absolute; left: 0; top: 0; width: 100%; color: black !important; background: white !important; }
+            .no-print { display: none !important; }
+        }
+        .report-sheet { background: white; color: black; padding: 30px; font-family: 'Cairo', sans-serif; max-width: 850px; margin: 0 auto; }
+        .table-custom { color: #f8fafc; }
+        .table-custom th { background-color: #0f172a; color: #f59e0b; border-bottom: 1px solid #334155; padding: 12px; }
+        .table-custom td { border-bottom: 1px solid #1e293b; padding: 12px; vertical-align: middle; }
+    </style>
+</head>
+<body class="hero-pattern flex flex-col min-h-screen">
+
+<!-- Header Navbar -->
+<header class="glass-card sticky top-0 z-40 border-b border-slate-800 rounded-none no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div class="flex items-center space-x-3 space-x-reverse cursor-pointer" onclick="switchViewMode('portal')">
+            <img id="headerLogo" src="https://via.placeholder.com/50/f59e0b/0f172a?text=BMA" class="w-12 h-12 rounded-xl object-cover border border-amber-500/50 shadow-md">
+            <div>
+                <h1 id="headerAcademyName" class="text-lg sm:text-xl font-black text-white">أكاديمية الإخوة للفنون القتالية</h1>
+                <p class="text-xs text-amber-400 font-bold tracking-wider">BMA ACADEMY - النظام الذكي الموحد</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <button onclick="switchViewMode('firstTimeReg')" class="px-3 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-bold rounded-xl border border-emerald-500/40 transition flex items-center gap-2">
+                <i class="fa-solid fa-user-pen"></i> <span>تسجيل أول مرة</span>
+            </button>
+            <button onclick="switchViewMode('portal')" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs sm:text-sm font-bold rounded-xl border border-amber-500/30 transition flex items-center gap-2">
+                <i class="fa-solid fa-users-viewfinder"></i> <span>بوابة أولياء الأمور</span>
+            </button>
+            <button id="btnAdminPanel" onclick="requestAdminAccess()" class="px-3 py-2 gold-gradient text-slate-950 text-xs sm:text-sm font-black rounded-xl shadow-lg transition flex items-center gap-2">
+                <i class="fa-solid fa-lock"></i> <span>لوحة الإدارة</span>
+            </button>
+            <button id="btnExitAdmin" onclick="switchViewMode('portal')" class="hidden px-3 py-2 bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 text-xs sm:text-sm font-bold rounded-xl border border-rose-500/30 transition flex items-center gap-2">
+                <i class="fa-solid fa-right-from-bracket"></i> <span>خروج الإدارة</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="flex-grow max-w-7xl w-full mx-auto px-2 sm:px-4 lg:px-8 py-6">
+
+    <!-- VIEW 0: FIRST TIME REGISTRATION -->
+    <div id="firstTimeRegView" class="hidden max-w-2xl mx-auto space-y-6">
+        <div id="firstTimeFormCard" class="glass-card p-6 sm:p-8 shadow-2xl border-emerald-500/30">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-3xl flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mb-1">تسجيل طالب جديد (أول مرة)</h2>
+                <p class="text-slate-400 text-sm">يرجى ملء بيانات الطالب بدقة لاستخراج استمارة التقديم والباركود</p>
+            </div>
+
+            <form id="firstTimeForm" onsubmit="handleFirstTimeSubmit(event)" class="space-y-4">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-xs font-bold text-slate-300">اسم الطالب بالكامل *</label>
+                        <input type="text" id="ftName" required placeholder="أدخل اسم الطالب الرباعي" class="form-control bg-slate-900 text-white border-slate-700 py-2.5">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-xs font-bold text-slate-300">تاريخ الميلاد *</label>
+                        <input type="date" id="ftDob" required class="form-control bg-slate-900 text-white border-slate-700 py-2.5">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-xs font-bold text-slate-300">النشاط الرياضي المطلوب *</label>
+                        <select id="ftActivity" required onchange="updateFirstTimeTrainerPreview()" class="form-select bg-slate-900 text-amber-400 font-bold border-slate-700 py-2.5"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-xs font-bold text-slate-300">المدرب المسؤول</label>
+                        <input type="text" id="ftTrainerDisplay" readonly class="form-control bg-slate-950 text-emerald-400 font-bold border-slate-800 py-2.5">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-xs font-bold text-slate-300">الرقم القومي للطالب *</label>
+                        <input type="text" id="ftNationalId" required maxlength="14" placeholder="14 رقم" class="form-control bg-slate-900 text-white border-slate-700 py-2.5">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-xs font-bold text-slate-300">العنوان بالتفصيل *</label>
+                        <input type="text" id="ftAddress" required placeholder="المدينة / الشارع" class="form-control bg-slate-900 text-white border-slate-700 py-2.5">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-xs font-bold text-slate-300">رقم الهاتف *</label>
+                        <input type="tel" id="ftPhone" required placeholder="01xxxxxxxxx" class="form-control bg-slate-900 text-white border-slate-700 py-2.5">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-xs font-bold text-slate-300">رقم الواتساب *</label>
+                        <input type="tel" id="ftWhatsapp" required placeholder="01xxxxxxxxx" class="form-control bg-slate-900 text-white border-slate-700 py-2.5">
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full py-3.5 gold-gradient text-slate-950 font-black text-lg rounded-2xl shadow-lg transition">
+                        ✅ موافق وتأكيد التسجيل
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div id="firstTimeResultCard" class="hidden glass-card p-6 sm:p-8 shadow-2xl border-amber-500/40 space-y-6">
+            <div class="border-2 border-amber-500/60 bg-slate-900/90 rounded-2xl p-6 space-y-4">
+                <div class="text-center border-b border-slate-700 pb-4">
+                    <h3 class="text-xl font-black text-amber-400" id="ftReceiptAcademyName">أكاديمية الإخوة للفنون القتالية</h3>
+                    <span class="badge bg-emerald-500/20 text-emerald-400 mt-1">استمارة تسجيل أونلاين (أول مرة)</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-slate-950 p-4 rounded-xl border border-slate-800">
+                    <div><span class="text-slate-400">اسم الطالب:</span> <b id="ftResName" class="text-white block text-base"></b></div>
+                    <div><span class="text-slate-400">النشاط الرياضي:</span> <b id="ftResActivity" class="text-amber-400 block text-base"></b></div>
+                    <div><span class="text-slate-400">اسم المدرب:</span> <b id="ftResTrainer" class="text-emerald-400 block text-base"></b></div>
+                    <div><span class="text-slate-400">الرقم القومي:</span> <b id="ftResNationalId" class="text-white block text-base"></b></div>
+                    <div><span class="text-slate-400">رقم الهاتف:</span> <b id="ftResPhone" class="text-white block text-base"></b></div>
+                    <div><span class="text-slate-400">كود التسجيل:</span> <code id="ftResCode" class="text-cyan-400 font-bold block text-base"></code></div>
+                </div>
+
+                <div class="bg-white p-3 rounded-xl text-center">
+                    <svg id="ftResBarcodeSvg" class="mx-auto"></svg>
+                </div>
+
+                <div class="bg-amber-500/15 border border-amber-500/40 rounded-xl p-3 text-center">
+                    <p class="text-amber-300 font-black text-base mb-0">
+                        📌 أرجو إحضار هذه الورقة عند الحضور للأكاديمية
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button onclick="saveAndPrintFirstTimeSlip()" class="px-6 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black rounded-2xl shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-floppy-disk"></i> <span>حفظ وطباعة الورقة</span>
+                </button>
+                <button onclick="resetFirstTimeView()" class="px-6 py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-2xl border border-slate-600">
+                    تسجيل طالب آخر
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW 1: PARENT PORTAL -->
+    <div id="parentPortalView" class="space-y-8">
+        <section id="portalSearchSection" class="max-w-xl mx-auto mt-8">
+            <div class="glass-card p-6 sm:p-10 shadow-2xl text-center">
+                <div class="w-16 h-16 rounded-2xl gold-gradient text-slate-950 text-3xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">مرحباً بك ولي الأمر الكريم</h2>
+                <p class="text-slate-400 text-sm mb-6">أدخل كود الطالب لعرض الكارنيه الرقمي ومتابعة الاشتراكات والدفع عبر فودافون كاش وإنستاباي</p>
+                
+                <form onsubmit="handleParentSearch(event)" class="space-y-4">
+                    <input type="text" id="parentBarcodeSearch" required placeholder="ادخل كود الطالب (مثال: BMA-1001)" class="w-full px-4 py-4 bg-slate-900 border border-slate-700 rounded-2xl text-white text-center font-bold text-lg focus:outline-none focus:border-amber-500">
+                    <button type="submit" class="w-full py-4 gold-gradient text-slate-950 font-black text-lg rounded-2xl shadow-lg">عرض ملف الطالب والكارنيه 🚀</button>
+                </form>
+
+                <div class="mt-6 pt-5 border-t border-slate-800">
+                    <button onclick="switchViewMode('firstTimeReg')" class="w-full py-3.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 font-bold rounded-xl border border-emerald-500/40 transition">
+                        📝 تسجيل طالب جديد (أول مرة)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Portal Dashboard -->
+        <section id="portalDashboardSection" class="hidden space-y-6">
+            <div class="glass-card p-6 border-amber-500/20">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center gap-5">
+                        <img id="portalStdPhoto" src="" class="w-24 h-24 rounded-2xl object-cover border-2 border-amber-500 shadow-xl">
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span id="portalStdCode" class="px-3 py-1 bg-amber-500/10 text-amber-400 rounded-lg text-xs font-bold border border-amber-500/30"></span>
+                                <span id="portalSubStatusBadge" class="px-3 py-1 rounded-lg text-xs font-bold"></span>
+                            </div>
+                            <h2 id="portalStdName" class="text-2xl font-black text-white mt-1"></h2>
+                            <p class="text-sm text-slate-400">النشاط: <span id="portalStdActivity" class="text-white font-bold"></span> | المدرب: <span id="portalStdTrainer" class="text-white font-bold"></span></p>
+                            <p class="text-xs text-amber-400 mt-1">ينتهي الاشتراك في: <b id="portalStdExpiryDate">-</b></p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchPortalTab('idCard')" class="px-4 py-3 bg-cyan-500 text-slate-950 font-black rounded-2xl shadow flex items-center gap-2">
+                            <i class="fa-solid fa-id-card"></i> <span>الكارنيه والباركود</span>
+                        </button>
+                        <button onclick="switchPortalTab('payNow')" class="px-4 py-3 bg-emerald-500 text-slate-950 font-black rounded-2xl shadow flex items-center gap-2">
+                            <i class="fa-solid fa-credit-card"></i> <span>تجديد الاشتراك أونلاين</span>
+                        </button>
+                        <button onclick="logoutParentPortal()" class="px-4 py-3 bg-rose-500/20 text-rose-400 font-bold rounded-2xl border border-rose-500/30">خروج</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-2 overflow-x-auto pb-2">
+                <button onclick="switchPortalTab('idCard')" id="tabBtnPortalIdCard" class="portal-tab-btn px-5 py-2.5 rounded-xl font-bold bg-amber-500 text-slate-950">🆔 كارنيه الطالب</button>
+                <button onclick="switchPortalTab('payNow')" id="tabBtnPortalPayNow" class="portal-tab-btn px-5 py-2.5 rounded-xl font-bold bg-slate-800 text-slate-300">💳 الدفع والتجديد (فودافون كاش / إنستاباي)</button>
+                <button onclick="switchPortalTab('payments')" id="tabBtnPortalPayments" class="portal-tab-btn px-5 py-2.5 rounded-xl font-bold bg-slate-800 text-slate-300">🧾 الإيصالات والسجل</button>
+            </div>
+
+            <!-- Tab ID Card -->
+            <div id="portalTabIdCard" class="portal-tab-content glass-card p-6 text-center space-y-6">
+                <div class="max-w-md mx-auto student-id-card relative">
+                    <div class="flex justify-between items-center border-b border-amber-500/30 pb-3 mb-3">
+                        <span class="text-xs text-amber-400 font-bold" id="idCardAcademyTitle">أكاديمية الإخوة BMA</span>
+                        <span class="badge bg-amber-500 text-slate-950 font-black text-xs">بطاقة عضوية معتمدة</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-start mb-4">
+                        <img id="idCardPhoto" src="" class="w-20 h-20 rounded-xl object-cover border-2 border-amber-500">
+                        <div>
+                            <h4 id="idCardName" class="text-lg font-black text-white mb-1"></h4>
+                            <p class="text-xs text-slate-300 mb-0">النشاط: <b class="text-amber-400" id="idCardActivity"></b></p>
+                            <p class="text-xs text-slate-300 mb-0">الكود: <code class="text-emerald-400" id="idCardCodeText"></code></p>
+                            <p class="text-[11px] text-cyan-400 mt-1">الرقم المشفر: <b id="idCardCipherPin" class="tracking-widest"></b></p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl text-center">
+                        <svg id="portalIdBarcodeSvg" class="mx-auto"></svg>
+                    </div>
+                </div>
+                <button onclick="printStudentIdCard()" class="px-6 py-3 bg-amber-500 text-slate-950 font-black rounded-xl shadow-lg">🖨️ طباعة الكارنيه الرسمي</button>
+            </div>
+
+            <!-- Tab Pay Now -->
+            <div id="portalTabPayNow" class="portal-tab-content hidden glass-card p-6 space-y-6">
+                <div class="border-b border-slate-700 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-xl font-bold text-amber-400 flex items-center gap-2"><i class="fa-solid fa-wallet"></i> تجديد الاشتراك أونلاين</h3>
+                        <p class="text-xs text-slate-400 mt-1">اختر الباقة وحول عبر فودافون كاش أو إنستاباي لتظهر في الإدارة فوراً.</p>
+                    </div>
+                    <div class="bg-slate-900 px-4 py-2 rounded-xl border border-amber-500/30 text-xs">
+                        <span class="text-slate-400 block">نشاط الطالب:</span>
+                        <b id="payTabCurrentActivity" class="text-amber-400 text-sm">-</b>
+                    </div>
+                </div>
+
+                <form onsubmit="handleParentOnlinePayment(event)" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-white mb-3">1️⃣ اختر نوع الباقة:</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4" id="parentPackagesGrid">
+                            <div onclick="selectParentPackage('daily', this)" class="pay-method-card bg-slate-900 p-4 rounded-2xl text-center">
+                                <span class="badge bg-cyan-500/20 text-cyan-400 mb-2">اشتراك يومي</span>
+                                <h4 class="text-2xl font-black text-white mb-1"><span id="pkgDailyPrice">50</span> <small class="text-xs text-slate-400">ج.م</small></h4>
+                            </div>
+                            <div onclick="selectParentPackage(1, this)" class="pay-method-card selected bg-slate-900 p-4 rounded-2xl text-center">
+                                <span class="badge bg-amber-500/20 text-amber-400 mb-2">الباقة الشهرية</span>
+                                <h4 class="text-2xl font-black text-white mb-1"><span id="pkg1PriceDisplay">300</span> <small class="text-xs text-slate-400">ج.م</small></h4>
+                            </div>
+                            <div onclick="selectParentPackage(3, this)" class="pay-method-card bg-slate-900 p-4 rounded-2xl text-center">
+                                <span class="badge bg-emerald-500/20 text-emerald-400 mb-2">باقة 3 أشهر</span>
+                                <h4 class="text-2xl font-black text-white mb-1"><span id="pkg3PriceDisplay">850</span> <small class="text-xs text-slate-400">ج.م</small></h4>
+                            </div>
+                            <div onclick="selectParentPackage(6, this)" class="pay-method-card bg-slate-900 p-4 rounded-2xl text-center">
+                                <span class="badge bg-purple-500/20 text-purple-400 mb-2">باقة 6 أشهر</span>
+                                <h4 class="text-2xl font-black text-white mb-1"><span id="pkg6PriceDisplay">1600</span> <small class="text-xs text-slate-400">ج.م</small></h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-white mb-3">2️⃣ وسيلة التحويل:</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div onclick="selectParentPayMethod('فودافون كاش', this)" class="pay-method-card selected bg-slate-900 p-3.5 rounded-xl flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-rose-600/20 text-rose-500 flex items-center justify-center text-lg"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                                <div><b class="text-white text-sm block">فودافون كاش</b><span class="text-[11px] text-slate-400" id="displayWalletNum1">01016559209</span></div>
+                            </div>
+                            <div onclick="selectParentPayMethod('إنستاباي InstaPay', this)" class="pay-method-card bg-slate-900 p-3.5 rounded-xl flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-purple-600/20 text-purple-400 flex items-center justify-center text-lg"><i class="fa-solid fa-bolt"></i></div>
+                                <div><b class="text-white text-sm block">إنستاباي (InstaPay)</b><span class="text-[11px] text-slate-400" id="displayWalletNum2">01016559209</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-2xl border border-amber-500/30 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 p-3 rounded-xl border border-slate-800">
+                            <div>
+                                <span class="text-xs text-slate-400 block">رقم فودافون كاش / إنستاباي للتحويل إليه:</span>
+                                <b id="academyWalletNumberDisplay" class="text-lg text-white tracking-wider">01016559209</b>
+                            </div>
+                            <button type="button" onclick="copyWalletNumber()" class="btn btn-sm btn-outline-warning font-bold"><i class="fa-regular fa-copy"></i> نسخ الرقم</button>
+                        </div>
+                        <div class="row g-3 pt-2">
+                            <div class="col-md-6">
+                                <label class="form-label text-xs text-slate-300">رقم الهاتف المحول منه / رقم العملية *</label>
+                                <input type="text" id="parentTxReference" required placeholder="مثال: 010xxxxxxxx أو رقم الحوالة" class="form-control bg-slate-900 text-white border-slate-700">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 p-4 rounded-2xl border border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs text-slate-400 block">الإجمالي المطلوب:</span>
+                            <b id="parentPayTotalDisplay" class="text-2xl font-black text-emerald-400">300 ج.م</b>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 gold-gradient text-slate-950 font-black text-base rounded-2xl shadow-lg">
+                            ✅ تأكيد الدفع وإصدار الإيصال الفوري
+                        </button>
+                    </div>
+                </form>
+
+                <div id="parentPaymentSuccessBox" class="hidden bg-emerald-950/80 border border-emerald-500/50 p-5 rounded-2xl text-center space-y-3">
+                    <div class="w-12 h-12 rounded-full bg-emerald-500 text-slate-950 text-2xl flex items-center justify-center mx-auto"><i class="fa-solid fa-check"></i></div>
+                    <h4 class="text-lg font-black text-emerald-400">تم تسجيل الدفع وتسميعه في الإدارة بنجاح!</h4>
+                    <p id="parentPaymentSuccessMsg" class="text-sm text-slate-200"></p>
+                    <button type="button" onclick="printLastPaymentReceipt()" class="btn btn-sm btn-warning font-bold">🖨️ طباعة إيصال السداد الرسمي</button>
+                </div>
+            </div>
+
+            <!-- Tab Payments -->
+            <div id="portalTabPayments" class="portal-tab-content hidden glass-card p-6 space-y-4">
+                <h3 class="text-xl font-bold text-amber-400">سجل الإيصالات والمدفوعات السابقة</h3>
+                <div id="portalPaymentsContainer" class="space-y-3"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- VIEW 2: ADMIN PANEL -->
+    <div id="adminPanelView" class="hidden no-print">
+        <div class="row g-4">
+            <div class="col-md-3 col-lg-2 sidebar rounded-3xl">
+                <div class="text-center mb-4">
+                    <img id="adminSidebarLogo" src="https://via.placeholder.com/80/f59e0b/0f172a?text=BMA" class="rounded-circle mb-2 mx-auto border-2 border-amber-500" width="80" height="80">
+                    <h6 id="adminSidebarName" class="font-black text-amber-400 text-sm">أكاديمية الإخوة</h6>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-link active" onclick="showAdminSection('dashboardSection', this)"><i class="fa-solid fa-chart-pie"></i> <span>لوحة المؤشرات</span></li>
+                    <li class="nav-link" onclick="showAdminSection('onlineRegSection', this)">
+                        <i class="fa-solid fa-globe"></i> <span>تسجيل أونلاين</span>
+                        <span id="onlineRegBadge" class="badge bg-emerald-500 text-slate-950 ms-auto text-[10px]">0</span>
+                    </li>
+                    <li class="nav-link" onclick="showAdminSection('roomsSection', this)"><i class="fa-solid fa-door-open"></i> <span>الأنشطة والمدربين</span></li>
+                    <li class="nav-link" onclick="showAdminSection('regSection', this)"><i class="fa-solid fa-user-plus"></i> <span>تسجيل طالب</span></li>
+                    <li class="nav-link" onclick="showAdminSection('attendanceSection', this)"><i class="fa-solid fa-clock-rotate-left"></i> <span>الحضور والبار كود</span></li>
+                    <li class="nav-link" onclick="showAdminSection('subSection', this)"><i class="fa-solid fa-credit-card"></i> <span>سجل التحويلات والمدفوعات</span></li>
+                    <li class="nav-link" onclick="showAdminSection('studentsListSection', this)"><i class="fa-solid fa-users"></i> <span>قائمة الطلاب والكارنيهات</span></li>
+                    <li class="nav-link" onclick="showAdminSection('offersSection', this)"><i class="fa-solid fa-bullhorn"></i> <span>العروض والرسائل (واتساب)</span></li>
+                    <li class="nav-link" onclick="showAdminSection('backupSection', this)"><i class="fa-solid fa-database"></i> <span>النسخ الاحتياطي والاستعادة</span></li>
+                    <li class="nav-link" onclick="showAdminSection('settingsSection', this)"><i class="fa-solid fa-gear"></i> <span>الإعدادات والأسعار</span></li>
+                </ul>
+            </div>
+
+            <div class="col-md-9 col-lg-10">
+                
+                <!-- 1. لوحة المؤشرات -->
+                <div id="dashboardSection" class="admin-section space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="glass-card p-5 border border-amber-500/30 space-y-2">
+                            <span class="text-xs text-slate-400 block font-bold">إجمالي الطلاب المقيدين</span>
+                            <h3 id="dashTotal" class="text-3xl font-black text-white">0</h3>
+                        </div>
+                        <div class="glass-card p-5 border border-emerald-500/30 space-y-2">
+                            <span class="text-xs text-slate-400 block font-bold">طلبات تسجيل أونلاين</span>
+                            <h3 id="dashOnlineTotal" class="text-3xl font-black text-emerald-400">0</h3>
+                        </div>
+                        <div class="glass-card p-5 border border-rose-500/30 space-y-2">
+                            <span class="text-xs text-slate-400 block font-bold">المتأخرين / محظورين</span>
+                            <h3 id="dashUnpaid" class="text-3xl font-black text-rose-400">0</h3>
+                        </div>
+                        <div class="glass-card p-5 border border-cyan-500/30 space-y-2">
+                            <span class="text-xs text-slate-400 block font-bold">الأنشطة المتاحة</span>
+                            <h3 id="dashRoomsCount" class="text-3xl font-black text-cyan-400">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.5 تسجيل أونلاين -->
+                <div id="onlineRegSection" class="admin-section" style="display:none;">
+                    <div class="glass-card p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-emerald-400"><i class="fa-solid fa-globe"></i> طلبات التسجيل أونلاين (أول مرة)</h3>
+                            <span id="onlineRegCountText" class="badge bg-emerald-500/20 text-emerald-300 font-bold">0 طلبات</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-custom align-middle text-center text-xs">
+                                <thead>
+                                    <tr>
+                                        <th>الكود</th>
+                                        <th>اسم الطالب</th>
+                                        <th>تاريخ الميلاد</th>
+                                        <th>النشاط والمدرب</th>
+                                        <th>الرقم القومي</th>
+                                        <th>الهاتف / واتساب</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="onlineRegTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. الأنشطة والمدربين -->
+                <div id="roomsSection" class="admin-section" style="display:none;">
+                    <div class="glass-card p-6 space-y-6">
+                        <h3 class="text-xl font-bold text-amber-400"><i class="fa-solid fa-door-open"></i> إدارة الأنشطة وأسماء المدربين والأسعار</h3>
+                        <form onsubmit="createRoom(event)" class="row g-3 bg-slate-900 p-4 rounded-2xl border border-slate-800">
+                            <div class="col-md-3">
+                                <label class="form-label text-xs text-slate-300">اسم النشاط</label>
+                                <input type="text" id="roomActivity" required class="form-control bg-slate-950 text-white border-slate-700">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label text-xs text-slate-300">اسم المدرب</label>
+                                <input type="text" id="roomTrainer" required class="form-control bg-slate-950 text-white border-slate-700">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label text-xs text-slate-300">سعر اليوم</label>
+                                <input type="number" id="roomPriceDaily" required value="50" class="form-control bg-slate-950 text-white border-slate-700">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label text-xs text-slate-300">سعر الشهر</label>
+                                <input type="number" id="roomPriceMonthly" required value="300" class="form-control bg-slate-950 text-white border-slate-700">
+                            </div>
+                            <div class="col-md-2 align-self-end">
+                                <button type="submit" class="btn gold-gradient text-slate-950 font-black w-100 py-2">إضافة نشاط</button>
+                            </div>
+                        </form>
+                        <div id="adminRoomsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+                </div>
+
+                <!-- 3. تسجيل طالب -->
+                <div id="regSection" class="admin-section" style="display:none;">
+                    <div class="glass-card p-6">
+                        <h3 class="text-xl font-bold text-amber-400 mb-4"><i class="fa-solid fa-user-plus"></i> تسجيل طالب جديد</h3>
+                        <form id="studentForm" onsubmit="registerStudent(event)">
+                            <div class="row g-3">
+                                <div class="col-md-5">
+                                    <label class="form-label text-slate-300">اسم الطالب الرباعي</label>
+                                    <input type="text" id="stdName" class="form-control bg-slate-900 text-white border-slate-700" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label text-slate-300">رقم الواتساب / الهاتف</label>
+                                    <input type="tel" id="stdPhone1" class="form-control bg-slate-900 text-white border-slate-700" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label text-slate-300">السن</label>
+                                    <input type="number" id="stdAge" class="form-control bg-slate-900 text-white border-slate-700" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label text-slate-300">النوع</label>
+                                    <select id="stdGender" class="form-select bg-slate-900 text-white border-slate-700"><option value="male">ذكر</option><option value="female">أنثى</option></select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label text-slate-300">النشاط الرياضي</label>
+                                    <select id="stdActivitySelect" class="form-select bg-slate-900 text-amber-400 font-bold border-slate-700" required></select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label text-slate-300">نوع الاشتراك</label>
+                                    <select id="stdInitialSub" class="form-select bg-slate-900 text-white border-slate-700"><option value="monthly">اشتراك شهري</option><option value="daily">اشتراك يومي</option></select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn gold-gradient text-slate-950 font-black mt-4 px-4 py-2.5 rounded-xl">تسجيل الطالب واستخراج الكارنيه 🚀</button>
+                        </form>
+                        <div id="barcodeResult" class="mt-4 p-4 border border-amber-500/40 rounded-2xl text-center bg-slate-900" style="display: none;">
+                            <h5 class="text-amber-400 font-bold mb-1">تم تسجيل الطالب بنجاح!</h5>
+                            <p class="text-white mb-2">الكود: <b id="resCode" class="text-amber-400"></b> | PIN: <b id="resCipher" class="text-cyan-400"></b></p>
+                            <svg id="barcodeCanvas" class="mx-auto bg-white p-2 rounded mb-3"></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. الحضور والغياب -->
+                <div id="attendanceSection" class="admin-section" style="display:none;">
+                    <div class="glass-card p-6 space-y-4">
+                        <h3 class="text-xl font-bold text-amber-400"><i class="fa-solid fa-clock-rotate-left"></i> الحضور والغياب (بالبار كود أو الكود)</h3>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label text-amber-300 font-bold mb-2">⚡ امسح البار كود أو اكتب الكود:</label>
+                                <input type="text" id="attendanceScanCode" class="form-control form-control-lg bg-slate-900 text-amber-400 font-bold border-amber-500/50 mb-3" placeholder="امسح الكود..." oninput="handleAutoAttendanceInput(this.value)" onkeypress="handleAttendanceKeypress(event)">
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-success font-bold" onclick="markAttendance('حضور')">✅ تسجيل حضور</button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-center">
+                                <h6 class="text-slate-300 font-bold mb-2">📷 تشغيل الكاميرا للبار كود</h6>
+                                <button class="btn btn-outline-warning btn-sm mb-2" onclick="startBarcodeScanner()">تشغيل الكاميرا</button>
+                                <button class="btn btn-outline-secondary btn-sm mb-2 text-white" onclick="stopBarcodeScanner()">إيقاف</button>
+                                <div id="reader"></div>
+                            </div>
+                        </div>
+                        <div id="attendanceAlert" class="mt-3"></div>
+                    </div>
+                </div>
+
+                <!-- 5. سجل التحويلات -->
+                <div id="subSection" class="admin-section" style="display:none;">
+                    <div class="glass-card p-6 space-y-6">
+                        <h3 class="text-xl font-bold text-amber-400"><i class="fa-solid fa-credit-card"></i> سجل التحويلات والإيصالات (تسميع فوري)</h3>
+                        <div class="table-responsive">
+                            <table class="table table-custom table-sm text-center text-xs">
+                               <thead>
+                                   <tr>
+                                       <th>التاريخ</th>
+                                       <th>الكود</th>
+                                       <th>اسم الطالب</th>
+                                       <th>الاشتراك</th>
+                                       <th>المبلغ</th>
+                                       <th>الوسيلة</th>
+                                       <th>المرجع</th>
+                                       <th>إيصال</th>
+                                   </tr>
+                               </thead>
+                               <tbody id="adminAllPaymentsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. قائمة الطلاب -->
+                <div id="studentsListSection" class="admin-section" style="display:none;">
+                    <div class="glass-card p-6 overflow-x-auto">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-amber-400"><i class="fa-solid fa-users"></i> قائمة الطلاب والكارنيهات</h3>
+                            <span id="adminStudentsCountBadge" class="badge bg-warning text-dark font-bold">إجمالي: 0</span>
+                        </div>
+                        <table class="table table-custom align-middle text-center">
+                            <thead>
+                                <tr>
+                                    <th>الكود</th>
+                                    <th>الاسم</th>
+                                    <th>النشاط</th>
+                                    <th>الانتهاء</th>
+                                    <th>الحالة</th>
+                                    <th>واتساب</th>
+                                    <th>كارنيه</th>
+                                    <th>حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 7. العروض والرسائل (واتساب) -->
+                <div id="offersSection" class="admin-section" style="display:none;">
+                    <div class="glass-card p-6 space-y-4">
+                        <h3 class="text-xl font-bold text-amber-400"><i class="fa-solid fa-bullhorn"></i> إرسال العروض والتنبيهات عبر الواتساب</h3>
+                        <textarea id="offerMessage" class="form-control bg-slate-900 text-white" rows="4" placeholder="اكتب نص الرسالة أو العرض للطلاب..."></textarea>
+                        <button class="btn btn-success font-bold" onclick="broadcastOffer()"><i class="fa-brands fa-whatsapp"></i> توليد روابط الإرسال الفوري للواتساب</button>
+                        <div id="broadcastLinks" class="mt-3 flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- 8. النسخ الاحتياطي والاستعادة (جديد) -->
+                <div id="backupSection" class="admin-section" style="display:none;">
+                    <div class="glass-card p-6 space-y-6">
+                        <h3 class="text-xl font-bold text-amber-400"><i class="fa-solid fa-database"></i> نظام النسخ الاحتياطي واستعادة البيانات</h3>
+                        <p class="text-xs text-slate-300">يمكنك أخذ نسخة احتياطية كاملة من جميع بيانات الطلاب، الإيصالات، الحضور والأنشطة وحفظها على جهازك كملف، أو استعادتها في أي وقت.</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="bg-slate-900 p-5 rounded-2xl border border-emerald-500/30 text-center space-y-3">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 text-2xl flex items-center justify-center mx-auto"><i class="fa-solid fa-download"></i></div>
+                                <h5 class="text-white font-bold">تحميل نسخة احتياطية (Backup)</h5>
+                                <p class="text-xs text-slate-400">حفظ ملف يضم كافة قاعدة البيانات الحالية.</p>
+                                <button onclick="exportSystemBackup()" class="w-full py-3 bg-emerald-500 text-slate-950 font-black rounded-xl shadow">📥 تحميل ملف النسخة الاحتياطية</button>
+                            </div>
+
+                            <div class="bg-slate-900 p-5 rounded-2xl border border-amber-500/30 text-center space-y-3">
+                                <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 text-2xl flex items-center justify-center mx-auto"><i class="fa-solid fa-upload"></i></div>
+                                <h5 class="text-white font-bold">استعادة البيانات (Restore)</h5>
+                                <p class="text-xs text-slate-400">اختر ملف نسخة احتياطية سابق لاستعادته.</p>
+                                <input type="file" id="importBackupFile" accept=".json" class="form-control bg-slate-950 text-white border-slate-700 text-xs mb-2" onchange="importSystemBackup(this)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. الإعدادات -->
+                <div id="settingsSection" class="admin-section" style="display:none;">
+                    <div class="glass-card p-6 space-y-6">
+                        <h3 class="text-xl font-bold text-amber-400">إعدادات الأكاديمية وأرقام التحويل</h3>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label text-slate-300">اسم الأكاديمية</label><input type="text" id="settingAcademyName" class="form-control bg-slate-900 text-white"></div>
+                            <div class="col-md-6"><label class="form-label text-slate-300">رقم فودافون كاش / إنستاباي</label><input type="text" id="settingWalletNumber" class="form-control bg-slate-900 text-white" value="01016559209"></div>
+                            <div class="col-12"><button class="btn btn-warning font-bold" onclick="saveAcademySettings()">حفظ الإعدادات</button></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="glass-card mt-auto border-t border-slate-800 py-4 text-center text-xs text-slate-400 no-print">
+    <p>© 2026 أكاديمية الإخوة للفنون القتالية (BMA Academy) - جميع الحقوق محفوظة</p>
+</footer>
+
+<div id="printableArea"></div>
+
+<div class="modal fade no-print" id="adminPinModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content glass-card p-3 border-amber-500/40 text-center">
+            <h5 class="font-bold text-white mb-2">دخول الإدارة</h5>
+            <input type="password" id="inputAdminPin" class="form-control text-center font-bold bg-slate-900 text-amber-400 mb-3" placeholder="****" onkeypress="if(event.key==='Enter') verifyAdminPin()">
+            <button class="btn gold-gradient text-slate-950 font-bold w-100" onclick="verifyAdminPin()">دخول</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let defaultRooms = [
+        { id: 'ROOM-1', activity: 'كيك بوكسينج', trainer: 'كابتن إبراهيم', priceDaily: 50, priceMonthly: 300 },
+        { id: 'ROOM-2', activity: 'ملاكمة', trainer: 'كابتن طه', priceDaily: 50, priceMonthly: 300 }
+    ];
+
+    let defaultStudents = [
+        {
+            code: "BMA-1001", cipherPin: "984210", name: "أحمد محمد علي", phone1: "01012345678", age: 16, gender: "male",
+            activity: "كيك بوكسينج", photo: "", isBlocked: false,
+            payments: [{ date: "2026-01-01", type: "اشتراك شهري", amount: "300", expiry: "2026-12-31", method: "فودافون كاش", reference: "0101234" }]
+        }
+    ];
+
+    let rooms = JSON.parse(localStorage.getItem('academy_rooms')) || defaultRooms;
+    let students = JSON.parse(localStorage.getItem('academy_students')) || defaultStudents;
+    let onlineRegistrations = JSON.parse(localStorage.getItem('academy_online_registrations')) || [];
+    let subscriptions = JSON.parse(localStorage.getItem('academy_subscriptions')) || [{ studentCode: "BMA-1001", expiryDate: "2026-12-31" }];
+    let attendanceLogs = JSON.parse(localStorage.getItem('academy_attendance_logs')) || [];
+    let settings = JSON.parse(localStorage.getItem('academy_settings')) || { name: "أكاديمية الإخوة للفنون القتالية", pin: "1234", walletNumber: "01016559209" };
+
+    let currentPhotoBase64 = "";
+    let html5QrcodeScanner = null;
+    let currentPortalStudentCode = "";
+    let selectedParentType = 1;
+    let selectedParentPayMethod = "فودافون كاش";
+    let lastReceiptData = null;
+    let currentFirstTimeRecord = null;
+
+    function getTodayDateString() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    window.onload = function() {
+        applySettings();
+        renderRoomsAdmin();
+        populateActivitySelects();
+        renderStudentsList();
+        renderOnlineRegistrationsAdmin();
+        renderAllPaymentsAdmin();
+        updateDashboardMetrics();
+    };
+
+    function switchViewMode(mode) {
+        document.getElementById('firstTimeRegView').classList.add('hidden');
+        document.getElementById('parentPortalView').classList.add('hidden');
+        document.getElementById('adminPanelView').classList.add('hidden');
+
+        if (mode === 'firstTimeReg') {
+            populateActivitySelects();
+            resetFirstTimeView();
+            document.getElementById('firstTimeRegView').classList.remove('hidden');
+            document.getElementById('btnExitAdmin').classList.add('hidden');
+            document.getElementById('btnAdminPanel').classList.remove('hidden');
+        } else if (mode === 'portal') {
+            document.getElementById('parentPortalView').classList.remove('hidden');
+            document.getElementById('btnExitAdmin').classList.add('hidden');
+            document.getElementById('btnAdminPanel').classList.remove('hidden');
+        } else {
+            document.getElementById('adminPanelView').classList.remove('hidden');
+            document.getElementById('btnAdminPanel').classList.add('hidden');
+            document.getElementById('btnExitAdmin').classList.remove('hidden');
+            renderRoomsAdmin();
+            renderStudentsList();
+            renderOnlineRegistrationsAdmin();
+            renderAllPaymentsAdmin();
+            updateDashboardMetrics();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function requestAdminAccess() { new bootstrap.Modal(document.getElementById('adminPinModal')).show(); }
+    function verifyAdminPin() {
+        if (document.getElementById('inputAdminPin').value.trim() === (settings.pin || "1234")) {
+            bootstrap.Modal.getInstance(document.getElementById('adminPinModal')).hide();
+            switchViewMode('admin');
+        } else alert("كلمة السر خطأ!");
+    }
+
+    function showAdminSection(secId, el) {
+        document.querySelectorAll('.admin-section').forEach(s => s.style.display = 'none');
+        document.querySelectorAll('.sidebar .nav-link').forEach(n => n.classList.remove('active'));
+        document.getElementById(secId).style.display = 'block';
+        if(el) el.classList.add('active');
+        if(secId === 'subSection') renderAllPaymentsAdmin();
+        if(secId === 'onlineRegSection') renderOnlineRegistrationsAdmin();
+    }
+
+    // --- First Time External Registration ---
+    function updateFirstTimeTrainerPreview() {
+        const act = document.getElementById('ftActivity').value;
+        const room = rooms.find(r => r.activity === act);
+        document.getElementById('ftTrainerDisplay').value = room ? room.trainer : 'مدرب الأكاديمية';
+    }
+
+    function handleFirstTimeSubmit(e) {
+        e.preventDefault();
+        const activityName = document.getElementById('ftActivity').value;
+        const room = rooms.find(r => r.activity === activityName);
+        const trainerName = room ? room.trainer : 'مدرب الأكاديمية';
+        const regCode = 'NEW-' + Math.floor(100000 + Math.random() * 900000);
+
+        const record = {
+            code: regCode,
+            date: getTodayDateString(),
+            name: document.getElementById('ftName').value.trim(),
+            dob: document.getElementById('ftDob').value,
+            activity: activityName,
+            trainer: trainerName,
+            nationalId: document.getElementById('ftNationalId').value.trim(),
+            address: document.getElementById('ftAddress').value.trim(),
+            phone: document.getElementById('ftPhone').value.trim(),
+            whatsapp: document.getElementById('ftWhatsapp').value.trim()
+        };
+
+        onlineRegistrations.unshift(record);
+        saveAllData();
+        renderOnlineRegistrationsAdmin();
+        updateDashboardMetrics();
+
+        currentFirstTimeRecord = record;
+        document.getElementById('ftReceiptAcademyName').innerText = settings.name;
+        document.getElementById('ftResName').innerText = record.name;
+        document.getElementById('ftResActivity').innerText = record.activity;
+        document.getElementById('ftResTrainer').innerText = record.trainer;
+        document.getElementById('ftResNationalId').innerText = record.nationalId;
+        document.getElementById('ftResPhone').innerText = record.phone;
+        document.getElementById('ftResCode').innerText = record.code;
+
+        JsBarcode("#ftResBarcodeSvg", record.code, { format: "CODE128", height: 50, displayValue: true });
+
+        document.getElementById('firstTimeFormCard').classList.add('hidden');
+        document.getElementById('firstTimeResultCard').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetFirstTimeView() {
+        document.getElementById('firstTimeForm').reset();
+        updateFirstTimeTrainerPreview();
+        document.getElementById('firstTimeResultCard').classList.add('hidden');
+        document.getElementById('firstTimeFormCard').classList.remove('hidden');
+    }
+
+    function saveAndPrintFirstTimeSlip(customRec) {
+        const r = customRec || currentFirstTimeRecord;
+        if (!r) return;
+        const printable = document.getElementById('printableArea');
+        printable.innerHTML = `
+            <div class="report-sheet" style="max-width: 520px; border: 3px solid #000; border-radius: 14px; padding: 25px;">
+                <div class="text-center border-bottom pb-3 mb-3">
+                    <h3 class="fw-bold mb-1">${settings.name}</h3>
+                    <h6 class="text-secondary mb-0">استمارة تسجيل طالب جديد (أونلاين)</h6>
+                </div>
+                <div class="space-y-2 mb-3" style="font-size: 15px;">
+                    <p class="mb-2"><b>اسم الطالب:</b> ${r.name}</p>
+                    <p class="mb-2"><b>النشاط الرياضي:</b> ${r.activity}</p>
+                    <p class="mb-2"><b>اسم المدرب:</b> ${r.trainer}</p>
+                    <p class="mb-2"><b>الرقم القومي:</b> ${r.nationalId}</p>
+                    <p class="mb-2"><b>رقم الهاتف:</b> ${r.phone}</p>
+                </div>
+                <div class="text-center p-2 border rounded bg-light mb-3">
+                    <svg id="printFtBarcodeSvg" class="mx-auto"></svg>
+                </div>
+                <div class="text-center border-top pt-3 fw-bold" style="font-size: 16px;">
+                    أرجو إحضار هذه الورقة عند الحضور للأكاديمية
+                </div>
+            </div>
+        `;
+        setTimeout(() => {
+            JsBarcode("#printFtBarcodeSvg", r.code, { format: "CODE128", height: 55, displayValue: true });
+            window.print();
+            printable.innerHTML = '';
+        }, 300);
+    }
+
+    // --- Admin Online Registrations ---
+    function renderOnlineRegistrationsAdmin() {
+        const tbody = document.getElementById('onlineRegTableBody');
+        const badge = document.getElementById('onlineRegBadge');
+        const countText = document.getElementById('onlineRegCountText');
+
+        if (badge) badge.innerText = onlineRegistrations.length;
+        if (countText) countText.innerText = `${onlineRegistrations.length} طلبات`;
+        if (!tbody) return;
+
+        tbody.innerHTML = onlineRegistrations.length > 0 ? onlineRegistrations.map((r, idx) => `
+            <tr>
+                <td><code class="text-cyan-400 font-bold">${r.code}</code></td>
+                <td><b>${r.name}</b></td>
+                <td>${r.dob}</td>
+                <td><span class="badge bg-amber-500/20 text-amber-300">${r.activity}</span><br><small class="text-emerald-400">${r.trainer}</small></td>
+                <td>${r.nationalId}</td>
+                <td>📞 ${r.phone}</td>
+                <td>
+                    <div class="d-flex gap-1 justify-content-center flex-wrap">
+                        <button class="btn btn-sm btn-success font-bold" onclick="approveOnlineRegistration(${idx})">✅ اعتماد</button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteOnlineRegistration(${idx})">حذف</button>
+                    </div>
+                </td>
+            </tr>
+        `).join('') : '<tr><td colspan="7" class="text-slate-400 py-4">لا توجد طلبات تسجيل أونلاين حالياً</td></tr>';
+    }
+
+    function approveOnlineRegistration(idx) {
+        const r = onlineRegistrations[idx];
+        if (!r) return;
+
+        const code = 'BMA-' + Math.floor(100000 + Math.random() * 900000);
+        const cipherPin = Math.floor(100000 + Math.random() * 900000).toString();
+        const room = rooms.find(rm => rm.activity === r.activity);
+        const amount = room ? room.priceMonthly : 300;
+        const expiry = getFutureDate(1);
+
+        let age = 15;
+        if (r.dob) age = new Date().getFullYear() - new Date(r.dob).getFullYear();
+
+        students.push({
+            code, cipherPin,
+            name: r.name,
+            phone1: r.whatsapp || r.phone,
+            age: age,
+            gender: "male",
+            activity: r.activity,
+            photo: '',
+            isBlocked: false,
+            payments: [{ date: getTodayDateString(), type: 'اشتراك شهري (تسجيل أونلاين)', amount: amount.toString(), expiry: expiry, method: 'نقدي بالإدارة', reference: r.code }]
+        });
+
+        subscriptions.push({ studentCode: code, expiryDate: expiry });
+        onlineRegistrations.splice(idx, 1);
+
+        saveAllData();
+        renderOnlineRegistrationsAdmin();
+        renderStudentsList();
+        renderAllPaymentsAdmin();
+        updateDashboardMetrics();
+        alert(`تم اعتماد الطالب (${r.name}) بنجاح!\nكود العضوية: ${code}`);
+    }
+
+    function deleteOnlineRegistration(idx) {
+        if (confirm("حذف طلب التسجيل؟")) {
+            onlineRegistrations.splice(idx, 1);
+            saveAllData();
+            renderOnlineRegistrationsAdmin();
+            updateDashboardMetrics();
+        }
+    }
+
+    // --- Activities ---
+    function createRoom(e) {
+        e.preventDefault();
+        rooms.push({
+            id: 'ROOM-' + Date.now(),
+            activity: document.getElementById('roomActivity').value.trim(),
+            trainer: document.getElementById('roomTrainer').value.trim(),
+            priceDaily: parseFloat(document.getElementById('roomPriceDaily').value) || 50,
+            priceMonthly: parseFloat(document.getElementById('roomPriceMonthly').value) || 300
+        });
+        saveAllData();
+        renderRoomsAdmin();
+        populateActivitySelects();
+        updateDashboardMetrics();
+        e.target.reset();
+        alert("تم إضافة النشاط بنجاح!");
+    }
+
+    function renderRoomsAdmin() {
+        const container = document.getElementById('adminRoomsContainer');
+        if(!container) return;
+        container.innerHTML = rooms.map(r => `
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 flex justify-between items-center">
+                <div>
+                    <h5 class="text-amber-400 font-bold mb-1">${r.activity}</h5>
+                    <p class="text-xs text-slate-300 mb-0">المدرب: <b class="text-emerald-400">${r.trainer}</b> | يومي: ${r.priceDaily} ج.م | شهري: ${r.priceMonthly} ج.م</p>
+                </div>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteRoom('${r.id}')">حذف</button>
+            </div>
+        `).join('');
+    }
+
+    function deleteRoom(id) {
+        if(confirm("حذف النشاط؟")) {
+            rooms = rooms.filter(r => r.id !== id);
+            saveAllData();
+            renderRoomsAdmin();
+            populateActivitySelects();
+            updateDashboardMetrics();
+        }
+    }
+
+    function populateActivitySelects() {
+        const sel = document.getElementById('stdActivitySelect');
+        if(sel) sel.innerHTML = rooms.map(r => `<option value="${r.activity}">${r.activity} (مدرب: ${r.trainer})</option>`).join('');
+
+        const ftSel = document.getElementById('ftActivity');
+        if(ftSel) {
+            ftSel.innerHTML = rooms.map(r => `<option value="${r.activity}">${r.activity}</option>`).join('');
+            updateFirstTimeTrainerPreview();
+        }
+    }
+
+    // --- Register Student ---
+    function registerStudent(e) {
+        e.preventDefault();
+        const code = 'BMA-' + Math.floor(100000 + Math.random() * 900000);
+        const cipherPin = Math.floor(100000 + Math.random() * 900000).toString();
+        const activityName = document.getElementById('stdActivitySelect').value;
+        const subType = document.getElementById('stdInitialSub').value;
+        const room = rooms.find(r => r.activity === activityName);
+
+        const amount = subType === 'daily' ? (room ? room.priceDaily : 50) : (room ? room.priceMonthly : 300);
+        const expiry = subType === 'daily' ? getTodayDateString() : getFutureDate(1);
+
+        students.push({
+            code, cipherPin,
+            name: document.getElementById('stdName').value,
+            phone1: document.getElementById('stdPhone1').value,
+            age: document.getElementById('stdAge').value,
+            gender: document.getElementById('stdGender').value,
+            activity: activityName,
+            photo: '',
+            isBlocked: false,
+            payments: [{ date: getTodayDateString(), type: subType === 'daily' ? 'اشتراك يومي' : 'اشتراك شهري', amount: amount.toString(), expiry: expiry, method: 'نقدي بالإدارة', reference: 'NEW' }]
+        });
+
+        subscriptions.push({ studentCode: code, expiryDate: expiry });
+        saveAllData();
+
+        document.getElementById('resCode').innerText = code;
+        document.getElementById('resCipher').innerText = cipherPin;
+        JsBarcode("#barcodeCanvas", code, { format: "CODE128", height: 50, displayValue: true });
+        document.getElementById('barcodeResult').style.display = 'block';
+        document.getElementById('studentForm').reset();
+        renderStudentsList();
+        renderAllPaymentsAdmin();
+        updateDashboardMetrics();
+    }
+
+    function getFutureDate(months) {
+        let d = new Date();
+        d.setMonth(d.getMonth() + months);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    // --- Parent Portal ---
+    function handleParentSearch(e) {
+        e.preventDefault();
+        const inputVal = document.getElementById('parentBarcodeSearch').value.trim().toUpperCase();
+        const student = students.find(s => s.code.toUpperCase() === inputVal || s.cipherPin === inputVal);
+        if(!student) return alert("الطالب غير موجود!");
+
+        currentPortalStudentCode = student.code;
+        refreshParentPortalData(student);
+
+        document.getElementById('portalSearchSection').classList.add('hidden');
+        document.getElementById('portalDashboardSection').classList.remove('hidden');
+        document.getElementById('parentPaymentSuccessBox').classList.add('hidden');
+        switchPortalTab('idCard');
+    }
+
+    function refreshParentPortalData(student) {
+        checkAndApplyAutoBlocks();
+        const sub = subscriptions.find(s => s.studentCode === student.code);
+        const expiryDate = sub ? sub.expiryDate : 'غير محدد';
+
+        document.getElementById('portalStdName').innerText = student.name;
+        document.getElementById('portalStdCode').innerText = student.code;
+        document.getElementById('portalStdActivity').innerText = student.activity;
+        document.getElementById('portalStdTrainer').innerText = rooms.find(r => r.activity === student.activity)?.trainer || 'كابتن الأكاديمية';
+        document.getElementById('portalStdPhoto').src = student.photo || 'https://via.placeholder.com/120';
+        document.getElementById('portalStdExpiryDate').innerText = expiryDate;
+        document.getElementById('payTabCurrentActivity').innerText = student.activity;
+
+        document.getElementById('idCardName').innerText = student.name;
+        document.getElementById('idCardActivity').innerText = student.activity;
+        document.getElementById('idCardCodeText').innerText = student.code;
+        document.getElementById('idCardCipherPin').innerText = student.cipherPin;
+        document.getElementById('idCardPhoto').src = student.photo || 'https://via.placeholder.com/120';
+        JsBarcode("#portalIdBarcodeSvg", student.code, { format: "CODE128", height: 45, displayValue: true });
+
+        const room = rooms.find(r => r.activity === student.activity) || { priceDaily: 50, priceMonthly: 300 };
+        document.getElementById('pkgDailyPrice').innerText = room.priceDaily;
+        document.getElementById('pkg1PriceDisplay').innerText = room.priceMonthly;
+        document.getElementById('pkg3PriceDisplay').innerText = Math.round(room.priceMonthly * 2.8);
+        document.getElementById('pkg6PriceDisplay').innerText = Math.round(room.priceMonthly * 5.3);
+        updateParentPaymentSummary();
+
+        document.getElementById('displayWalletNum1').innerText = settings.walletNumber;
+        document.getElementById('displayWalletNum2').innerText = settings.walletNumber;
+        document.getElementById('academyWalletNumberDisplay').innerText = settings.walletNumber;
+
+        const statusBadge = document.getElementById('portalSubStatusBadge');
+        if (student.isBlocked) {
+            statusBadge.innerText = "⚠️ الاشتراك منتهي";
+            statusBadge.className = "px-3 py-1 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30";
+        } else {
+            statusBadge.innerText = "✅ اشتراك ساري";
+            statusBadge.className = "px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
+        }
+
+        const payCont = document.getElementById('portalPaymentsContainer');
+        payCont.innerHTML = student.payments && student.payments.length > 0 ? student.payments.slice().reverse().map(p => `
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex justify-between items-center text-sm">
+                <div>
+                    <span class="text-white font-bold">${p.date}</span> | <span class="text-amber-400">${p.type}</span>
+                    <div class="text-xs text-slate-400">وسيلة: <b>${p.method}</b> | مرجع: <code>${p.reference}</code></div>
+                </div>
+                <div class="text-end">
+                    <span class="text-emerald-400 font-black block text-base">${p.amount} ج.م</span>
+                    <span class="text-xs text-slate-300">ساري حتى: ${p.expiry}</span>
+                </div>
+            </div>
+        `).join('') : '<p class="text-slate-400 text-sm">لا توجد إيصالات سابقة.</p>';
+    }
+
+    function selectParentPackage(type, cardEl) {
+        selectedParentType = type;
+        document.querySelectorAll('#parentPackagesGrid .pay-method-card').forEach(c => c.classList.remove('selected'));
+        cardEl.classList.add('selected');
+        updateParentPaymentSummary();
+    }
+
+    function selectParentPayMethod(methodName, cardEl) {
+        selectedParentPayMethod = methodName;
+        cardEl.parentElement.querySelectorAll('.pay-method-card').forEach(c => c.classList.remove('selected'));
+        cardEl.classList.add('selected');
+    }
+
+    function updateParentPaymentSummary() {
+        const student = students.find(s => s.code === currentPortalStudentCode);
+        const room = student ? (rooms.find(r => r.activity === student.activity) || { priceDaily: 50, priceMonthly: 300 }) : { priceDaily: 50, priceMonthly: 300 };
+
+        let price = 300;
+        if (selectedParentType === 'daily') price = room.priceDaily;
+        else if (selectedParentType === 1) price = room.priceMonthly;
+        else if (selectedParentType === 3) price = Math.round(room.priceMonthly * 2.8);
+        else if (selectedParentType === 6) price = Math.round(room.priceMonthly * 5.3);
+
+        document.getElementById('parentPayTotalDisplay').innerText = `${price} ج.م`;
+    }
+
+    function copyWalletNumber() {
+        navigator.clipboard.writeText(settings.walletNumber);
+        alert("تم نسخ رقم التحويل: " + settings.walletNumber);
+    }
+
+    function handleParentOnlinePayment(e) {
+        e.preventDefault();
+        const student = students.find(s => s.code === currentPortalStudentCode);
+        if (!student) return;
+
+        const reference = document.getElementById('parentTxReference').value.trim();
+        if (!reference) return alert("أدخل رقم التحويل أو المرجع!");
+
+        const room = rooms.find(r => r.activity === student.activity) || { priceDaily: 50, priceMonthly: 300 };
+        let price = 300, monthsToAdd = 1, subTypeName = "اشتراك شهري";
+
+        if (selectedParentType === 'daily') { price = room.priceDaily; monthsToAdd = 0; subTypeName = "اشتراك يومي"; }
+        else if (selectedParentType === 1) { price = room.priceMonthly; monthsToAdd = 1; subTypeName = "اشتراك شهري"; }
+        else if (selectedParentType === 3) { price = Math.round(room.priceMonthly * 2.8); monthsToAdd = 3; subTypeName = "اشتراك 3 أشهر"; }
+        else if (selectedParentType === 6) { price = Math.round(room.priceMonthly * 5.3); monthsToAdd = 6; subTypeName = "اشتراك 6 أشهر VIP"; }
+
+        let sub = subscriptions.find(s => s.studentCode === student.code);
+        let newExpiry = getTodayDateString();
+        if (monthsToAdd > 0) {
+            let baseDate = (sub && sub.expiryDate > newExpiry) ? new Date(sub.expiryDate) : new Date();
+            baseDate.setMonth(baseDate.getMonth() + monthsToAdd);
+            newExpiry = `${baseDate.getFullYear()}-${String(baseDate.getMonth() + 1).padStart(2, '0')}-${String(baseDate.getDate()).padStart(2, '0')}`;
+        }
+
+        if (sub) sub.expiryDate = newExpiry;
+        else subscriptions.push({ studentCode: student.code, expiryDate: newExpiry });
+
+        if (!student.payments) student.payments = [];
+        const paymentRecord = {
+            date: getTodayDateString(),
+            type: subTypeName,
+            amount: price.toString(),
+            expiry: newExpiry,
+            method: selectedParentPayMethod,
+            reference: reference
+        };
+        student.payments.push(paymentRecord);
+        student.isBlocked = false;
+
+        saveAllData();
+        renderStudentsList();
+        renderAllPaymentsAdmin();
+        refreshParentPortalData(student);
+
+        lastReceiptData = { studentName: student.name, studentCode: student.code, activity: student.activity, ...paymentRecord };
+
+        document.getElementById('parentPaymentSuccessMsg').innerText = `تم سداد (${price} ج.م) بنجاح لـ (${subTypeName}). ساري حتى: ${newExpiry}`;
+        document.getElementById('parentPaymentSuccessBox').classList.remove('hidden');
+        e.target.reset();
+    }
+
+    function printLastPaymentReceipt() {
+        if (!lastReceiptData) return;
+        const r = lastReceiptData;
+        const printable = document.getElementById('printableArea');
+        printable.innerHTML = `
+            <div class="report-sheet text-center" style="max-width: 450px; border: 2px solid #000; border-radius: 12px; padding: 25px;">
+                <h3 class="fw-bold mb-1">${settings.name}</h3>
+                <h6 class="text-secondary mb-3">إيصال سداد رسمي معتمد</h6>
+                <div class="text-start small space-y-2 mb-4">
+                    <p class="mb-1"><b>التاريخ:</b> ${r.date}</p>
+                    <p class="mb-1"><b>الطالب:</b> ${r.studentName} (${r.studentCode})</p>
+                    <p class="mb-1"><b>النشاط:</b> ${r.activity}</p>
+                    <p class="mb-1"><b>النوع:</b> ${r.type}</p>
+                    <p class="mb-1"><b>المبلغ:</b> ${r.amount} ج.م</p>
+                    <p class="mb-1"><b>الوسيلة:</b> ${r.method}</p>
+                    <p class="mb-1"><b>رقم المرجع:</b> ${r.reference}</p>
+                    <p class="mb-0 text-success fw-bold"><b>صالح حتى:</b> ${r.expiry}</p>
+                </div>
+            </div>
+        `;
+        setTimeout(() => { window.print(); printable.innerHTML = ''; }, 300);
+    }
+
+    function printStudentIdCard() {
+        const student = students.find(s => s.code === currentPortalStudentCode);
+        if(!student) return;
+        const printable = document.getElementById('printableArea');
+        printable.innerHTML = `
+            <div class="report-sheet text-center" style="max-width: 400px; border: 3px solid #f59e0b; border-radius: 20px; padding: 25px;">
+                <h4 class="fw-bold text-dark mb-1">${settings.name}</h4>
+                <p class="text-muted small mb-3">كارنيه وعضوية الطالب</p>
+                <h3 class="fw-bold text-dark mb-1">${student.name}</h3>
+                <p class="mb-1"><b>النشاط:</b> ${student.activity}</p>
+                <p class="mb-1"><b>الكود:</b> <code>${student.code}</code></p>
+                <p class="mb-3 text-danger small"><b>PIN:</b> ${student.cipherPin}</p>
+                <div class="p-2 bg-light border rounded"><svg id="printIdBar" class="mx-auto"></svg></div>
+            </div>
+        `;
+        setTimeout(() => {
+            JsBarcode("#printIdBar", student.code, { format: "CODE128", height: 50, displayValue: true });
+            window.print();
+            printable.innerHTML = '';
+        }, 300);
+    }
+
+    function logoutParentPortal() {
+        document.getElementById('portalDashboardSection').classList.add('hidden');
+        document.getElementById('portalSearchSection').classList.remove('hidden');
+    }
+
+    function switchPortalTab(tab) {
+        document.querySelectorAll('.portal-tab-content').forEach(c => c.classList.add('hidden'));
+        document.querySelectorAll('.portal-tab-btn').forEach(b => {
+            b.classList.replace('bg-amber-500', 'bg-slate-800');
+            b.classList.replace('text-slate-950', 'text-slate-300');
+        });
+        const map = { idCard: ['portalTabIdCard', 'tabBtnPortalIdCard'], payNow: ['portalTabPayNow', 'tabBtnPortalPayNow'], payments: ['portalTabPayments', 'tabBtnPortalPayments'] };
+        document.getElementById(map[tab][0]).classList.remove('hidden');
+        document.getElementById(map[tab][1]).classList.replace('bg-slate-800', 'bg-amber-500');
+        document.getElementById(map[tab][1]).classList.replace('text-slate-300', 'text-slate-950');
+    }
+
+    // --- Attendance ---
+    function handleAutoAttendanceInput(val) { if (val.trim().length >= 6) markAttendance('حضور', val.trim()); }
+    function handleAttendanceKeypress(e) { if (e.key === 'Enter') { e.preventDefault(); markAttendance('حضور'); } }
+
+    function markAttendance(status, directCode) {
+        const codeInput = document.getElementById('attendanceScanCode');
+        const val = directCode || (codeInput ? codeInput.value.trim() : '');
+        const student = students.find(s => s.code.toUpperCase() === val.toUpperCase() || s.cipherPin === val);
+        const alertBox = document.getElementById('attendanceAlert');
+
+        if (!student) return alert("الطالب غير موجود!");
+        if (student.isBlocked) return alert(`⚠️ تنبيه: اشتراك الطالب (${student.name}) منتهي!`);
+
+        attendanceLogs.push({ studentCode: student.code, date: getTodayDateString(), status });
+        saveAllData();
+        if(alertBox) alertBox.innerHTML = `<div class="alert alert-success">تم تسجيل حضور اللاعب <b>${student.name}</b> (${student.activity}) بنجاح.</div>`;
+        if(codeInput) codeInput.value = '';
+    }
+
+    function startBarcodeScanner() {
+        if (html5QrcodeScanner) stopBarcodeScanner();
+        html5QrcodeScanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: {width: 250, height: 150} });
+        html5QrcodeScanner.render((decodedText) => { markAttendance('حضور', decodedText); }, () => {});
+    }
+    function stopBarcodeScanner() { if (html5QrcodeScanner) { html5QrcodeScanner.clear().catch(()=>{}); html5QrcodeScanner = null; } }
+
+    // --- Admin Metrics & Backup (New) ---
+    function updateDashboardMetrics() {
+        if(document.getElementById('dashTotal')) document.getElementById('dashTotal').innerText = students.length;
+        if(document.getElementById('dashOnlineTotal')) document.getElementById('dashOnlineTotal').innerText = onlineRegistrations.length;
+        if(document.getElementById('dashRoomsCount')) document.getElementById('dashRoomsCount').innerText = rooms.length;
+        if(document.getElementById('dashUnpaid')) document.getElementById('dashUnpaid').innerText = students.filter(s => s.isBlocked).length;
+    }
+
+    function renderAllPaymentsAdmin() {
+        const tbody = document.getElementById('adminAllPaymentsBody');
+        if(!tbody) return;
+        let all = [];
+        students.forEach(s => { if(s.payments) s.payments.forEach(p => all.push({ code: s.code, name: s.name, ...p })); });
+        all.sort((a,b) => (b.date||'').localeCompare(a.date||''));
+        tbody.innerHTML = all.length > 0 ? all.map(p => `
+            <tr>
+                <td>${p.date}</td>
+                <td><code class="text-amber-400">${p.code}</code></td>
+                <td><b>${p.name}</b></td>
+                <td><span class="badge bg-amber-500/20 text-amber-300">${p.type}</span></td>
+                <td class="text-emerald-400 font-bold">${p.amount} ج.م</td>
+                <td>${p.method}</td>
+                <td><code>${p.reference}</code></td>
+                <td><button class="btn btn-sm btn-outline-warning" onclick="printAdminReceipt('${p.name}', '${p.amount}', '${p.type}', '${p.date}')">🖨️</button></td>
+            </tr>
+        `).join('') : '<tr><td colspan="8">لا توجد إيصالات سداد</td></tr>';
+    }
+
+    function printAdminReceipt(name, amount, type, date) {
+        const printable = document.getElementById('printableArea');
+        printable.innerHTML = `<div class="report-sheet text-center" style="max-width:400px; border:2px solid #000;"><h4>${settings.name}</h4><p>إيصال سداد: ${type}</p><hr><p><b>الطالب:</b> ${name}</p><p><b>المبلغ:</b> ${amount} ج.م</p><p><b>التاريخ:</b> ${date}</p></div>`;
+        setTimeout(() => { window.print(); printable.innerHTML=''; }, 300);
+    }
+
+    function renderStudentsList() {
+        checkAndApplyAutoBlocks();
+        const tbody = document.getElementById('studentsTableBody');
+        if(!tbody) return;
+        tbody.innerHTML = '';
+        document.getElementById('adminStudentsCountBadge').innerText = `إجمالي: ${students.length}`;
+        students.forEach(s => {
+            const sub = subscriptions.find(sub => sub.studentCode === s.code);
+            let ph = s.phone1.replace(/\D/g,''); if(ph.startsWith('01')) ph = '2'+ph;
+            tbody.innerHTML += `
+                <tr>
+                    <td><code class="text-amber-400 font-bold">${s.code}</code></td>
+                    <td><b>${s.name}</b></td>
+                    <td>${s.activity}</td>
+                    <td><b>${sub ? sub.expiryDate : '-'}</b></td>
+                    <td>${s.isBlocked ? '<span class="blocked-badge">منتهي</span>' : '<span class="badge bg-success">نشط</span>'}</td>
+                    <td><a href="https://wa.me/${ph}?text=${encodeURIComponent('مرحباً بك ولي أمر اللاعب ' + s.name + ' في ' + settings.name)}" target="_blank" class="btn btn-sm btn-success"><i class="fa-brands fa-whatsapp"></i> واتساب</a></td>
+                    <td><button class="btn btn-sm btn-outline-info" onclick="currentPortalStudentCode='${s.code}'; printStudentIdCard()">🖨️ كارنيه</button></td>
+                    <td><button class="btn btn-sm btn-outline-danger" onclick="deleteStudent('${s.code}')">حذف</button></td>
+                </tr>
+            `;
+        });
+    }
+
+    function deleteStudent(code) {
+        if(confirm("حذف الطالب؟")) {
+            students = students.filter(s => s.code !== code);
+            subscriptions = subscriptions.filter(sub => sub.studentCode !== code);
+            saveAllData();
+            renderStudentsList();
+            updateDashboardMetrics();
+        }
+    }
+
+    // --- WhatsApp Broadcast ---
+    function broadcastOffer() {
+        const msg = document.getElementById('offerMessage').value.trim();
+        if(!msg) return alert("اكتب نص الرسالة أولاً!");
+        document.getElementById('broadcastLinks').innerHTML = students.map(s => {
+            let ph = s.phone1.replace(/\D/g,''); if(ph.startsWith('01')) ph = '2'+ph;
+            return `<a href="https://wa.me/${ph}?text=${encodeURIComponent(msg)}" target="_blank" class="btn btn-sm btn-outline-success m-1"><i class="fa-brands fa-whatsapp"></i> ${s.name}</a>`;
+        }).join('');
+    }
+
+    // --- Backup & Restore (New Features) ---
+    function exportSystemBackup() {
+        const backupData = {
+            version: "1.0",
+            exportDate: getTodayDateString(),
+            rooms,
+            students,
+            onlineRegistrations,
+            subscriptions,
+            attendanceLogs,
+            settings
+        };
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupData, null, 2));
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", `BMA_Academy_Backup_${getTodayDateString()}.json`);
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+    }
+
+    function importSystemBackup(input) {
+        const file = input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const imported = JSON.parse(e.target.result);
+                if (imported && imported.students && imported.rooms) {
+                    if (confirm("هل أنت متأكد من استعادة هذه النسخة؟ سيتم استبدال البيانات الحالية بالكامل.")) {
+                        rooms = imported.rooms || rooms;
+                        students = imported.students || students;
+                        onlineRegistrations = imported.onlineRegistrations || onlineRegistrations;
+                        subscriptions = imported.subscriptions || subscriptions;
+                        attendanceLogs = imported.attendanceLogs || attendanceLogs;
+                        settings = imported.settings || settings;
+                        saveAllData();
+                        window.onload();
+                        alert("تمت استعادة النسخة الاحتياطية بنجاح وتحديث النظام بالكامل! 🎉");
+                    }
+                } else {
+                    alert("ملف النسخة الاحتياطية غير صالح!");
+                }
+            } catch (err) {
+                alert("حدث خطأ أثناء قراءة ملف النسخة الاحتياطية.");
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function saveAcademySettings() {
+        settings.name = document.getElementById('settingAcademyName').value || settings.name;
+        settings.walletNumber = document.getElementById('settingWalletNumber').value || "01016559209";
+        saveAllData();
+        applySettings();
+        alert("تم الحفظ!");
+    }
+
+    function applySettings() {
+        document.getElementById('headerAcademyName').innerText = settings.name;
+        document.getElementById('adminSidebarName').innerText = settings.name;
+        if(document.getElementById('settingAcademyName')) document.getElementById('settingAcademyName').value = settings.name;
+    }
+
+    function checkAndApplyAutoBlocks() {
+        const today = getTodayDateString();
+        students.forEach(s => {
+            const sub = subscriptions.find(sub => sub.studentCode === s.code);
+            if(sub && sub.expiryDate < today) s.isBlocked = true;
+        });
+        saveAllData();
+    }
+
+    function saveAllData() {
+        localStorage.setItem('academy_rooms', JSON.stringify(rooms));
+        localStorage.setItem('academy_students', JSON.stringify(students));
+        localStorage.setItem('academy_online_registrations', JSON.stringify(onlineRegistrations));
+        localStorage.setItem('academy_subscriptions', JSON.stringify(subscriptions));
+        localStorage.setItem('academy_attendance_logs', JSON.stringify(attendanceLogs));
+        localStorage.setItem('academy_settings', JSON.stringify(settings));
+    }
+</script>
+</body>
+</html>
